@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mitologia Nórdica</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #f0f0f0;
+            color: #333;
+            margin: 20px;
+        }
+
+        h1 {
+            color: darkblue;
+            text-align: center;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+        }
+
+        .mitologia-item {
+            width: 300px;
+            margin-bottom: 20px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: #fff;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+        .mitologia-item:hover {
+            transform: scale(1.05);
+        }
+
+        .mitologia-item img {
+            width: 100%;
+            height: auto;
+            border-radius: 5px;
+        }
+
+        .mitologia-item p {
+            margin-top: 10px;
+        }
+
+        .purple-text {
+            color: purple;
+        }
+    </style>
+</head>
+<body>
+    <h1>Mitologia Nórdica</h1>
+
+    <div class="container">
+        <div class="mitologia-item">
+            <img src="THOR.JPG" alt="THOR">
+            <p><strong>THOR:</strong> o Ragnarök da mitologia nórdica, Thor luta contra a serpente Jörmungandr, matando-a com seu martelo Mjölnir, mas é envenenado e morre em seguida. O Ragnarök é o evento cataclísmico que marca o fim do universo e o início de um novo ciclo, com a terra e a humanidade renascendo após uma grande batalha entre deuses e monstros.</p>
+        </div>
+
+        <div class="mitologia-item">
+       <img src="LOKI.JPG" alt="LOKI">
+            <p><strong>LOKI:</strong>  A lenda do cavalo de oito patas refere-se a Sleipnir, corcel de Odin na mitologia nórdica, filho do deus Loki e do cavalo Svaðilfari. Loki, para impedir um gigante de terminar uma muralha em Asgard dentro do prazo estabelecido (e assim conseguir algo valioso como a lua e a deusa Freia), transformou-se numa égua para seduzir Svaðilfari, atrasando a construção. Após o gigante ser derrotado, Loki deu à luz Sleipnir, que se tornou o mais rápido e poderoso cavalo, capaz de atravessar os nove reinos, o mar, a terra e até mesmo Helheim, o reino dos mortos.</p>
+        </div>
+
+        <div class="mitologia-item">
+            <img src="FREYA.JPG" alt="FREYA">
+            <p><strong>FREYA:</strong>A lenda das "lágrimas de ouro e âmbar" de Freya, na mitologia nórdica, narra que, ao procurar seu marido perdido, Ódr, ela chorava e suas lágrimas se transformavam em ouro ao caírem na terra e em âmbar ao caírem no mar. O âmbar, inclusive, é chamado de "lágrimas de Freya". Essa lenda simboliza a tristeza, a busca e a transformação que a dor pode gerar.</p>
+        </div>
+    </div>
+
+    <script>
+        let currentSize = 16; // Tamanho inicial da fonte
+        const increaseSize = () => {
+            currentSize += 2;
+            document.body.style.fontSize = `${currentSize}px`;
+        };
+
+        const decreaseSize = () => {
+            if (currentSize > 12) {
+                currentSize -= 2;
+                document.body.style.fontSize = `${currentSize}px`;
+            }
+        }
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Tab') {
+                event.preventDefault();
+                increaseSize();
+            } else if (event.key === 'Enter') {
+                event.preventDefault();
+                decreaseSize();
+            }
+        });
+
+        // Adiciona a classe roxa aos textos após o carregamento da página
+        document.addEventListener('DOMContentLoaded', () => {
+            const paragraphs = document.querySelectorAll('p');
+            paragraphs.forEach(p => p.classList.add('purple-text'));
+        });
+    </script>
+</body>
+</html>
